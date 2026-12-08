@@ -67,7 +67,7 @@ jobs:
 
       - name: Build signed apt tree + channel index
         env:
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
         run: |
           set -euo pipefail
           rm -rf repo && mkdir -p repo
@@ -89,8 +89,8 @@ jobs:
               -o "APT::FTPArchive::Release::Components=main" \
               -o "APT::FTPArchive::Release::Description=Native Termux packages (Bionic aarch64), channel $ch" \
               release "$D" > "$D/Release"
-            gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --clearsign --output "$D/InRelease" "$D/Release"
-            gpg --batch --yes --pinentry-mode loopback --passphrase "$GPG_PASSPHRASE" --armor --detach-sign --output "$D/Release.gpg" "$D/Release"
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$APT_GPG_PASSPHRASE" --clearsign --output "$D/InRelease" "$D/Release"
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$APT_GPG_PASSPHRASE" --armor --detach-sign --output "$D/Release.gpg" "$D/Release"
           done
           python3 - <<'PY'
           import glob, html, os, time, subprocess
