@@ -76,7 +76,7 @@ def main():
                     size = sum(p.stat().st_size for p in bindir.iterdir())
                     (control / 'control').write_text(
                         f"Package: {name}\nVersion: {project['version']}\nArchitecture: aarch64\n"
-                        f"Maintainer: bd-loser <bd-loser@users.noreply.github.com>\n"
+                        f"Maintainer: {os.environ.get('GITHUB_REPOSITORY_OWNER', 'opencode-bionic')} <{os.environ.get('GITHUB_REPOSITORY_OWNER', 'opencode-bionic')}@users.noreply.github.com>\n"
                         f"Installed-Size: {(size + 1023) // 1024}\nSection: utils\nPriority: optional\n"
                         f"Homepage: https://github.com/{repository}\nDescription: {project['description']}\n")
                     source = work / f"{name}_{project['version']}_aarch64.deb"

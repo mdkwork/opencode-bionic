@@ -15,8 +15,8 @@
 Native TUI, rendered on-device — no proot, no VNC, no WebView:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/docs/assets/tui-welcome.png" width="49%" alt="opencode welcome page in Termux on Android">
-  <img src="https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/docs/assets/tui-models.png" width="49%" alt="opencode model picker in Termux, including free models">
+  <img src="https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/docs/assets/tui-welcome.png" width="49%" alt="opencode welcome page in Termux on Android">
+  <img src="https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/docs/assets/tui-models.png" width="49%" alt="opencode model picker in Termux, including free models">
 </p>
 
 Free models are in the picker too — you can start coding without paying for
@@ -29,19 +29,19 @@ Pick a line, paste one command inside Termux:
 **Stable** *(newest upstream release — default, recommended)* — copy, paste, run:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/repo-setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/repo-setup.sh | bash
 ```
 
 **v1** *(legacy 1.x line)*:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/repo-setup.sh | OPENCODE_CHANNEL=v1 bash
+curl -fsSL https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/repo-setup.sh | OPENCODE_CHANNEL=v1 bash
 ```
 
 **Dev** *(bleeding edge)*:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/repo-setup.sh | OPENCODE_CHANNEL=dev bash
+curl -fsSL https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/repo-setup.sh | OPENCODE_CHANNEL=dev bash
 ```
 
 The script installs the signing key, points apt at this repo, and installs
@@ -50,9 +50,9 @@ typing the commands yourself?
 
 ```bash
 mkdir -p $PREFIX/etc/apt/trusted.gpg.d $PREFIX/etc/apt/sources.list.d
-curl -fsSL https://bd-loser.github.io/opencode-bionic/opencode-bionic.gpg \
+curl -fsSL https://mdkwork.github.io/opencode-bionic/opencode-bionic.gpg \
   -o $PREFIX/etc/apt/trusted.gpg.d/opencode-bionic.gpg
-echo "deb [arch=aarch64] https://bd-loser.github.io/opencode-bionic stable main" \
+echo "deb [arch=aarch64] https://mdkwork.github.io/opencode-bionic stable main" \
   > $PREFIX/etc/apt/sources.list.d/opencode-bionic.list
 pkg update && pkg install opencode
 ```
@@ -79,14 +79,14 @@ version:
 
 | Channel | Tracks | Releases |
 |---|---|---|
-| **stable** *(default)* | newest upstream release (now 2.x) | [tags](https://github.com/bd-loser/opencode-bionic/releases) |
-| **v1** | newest upstream 1.x release | [prereleases](https://github.com/bd-loser/opencode-bionic/releases?q=prerelease%3Atrue&expanded=true) |
-| **dev** | upstream `dev` branch | [prereleases](https://github.com/bd-loser/opencode-bionic/releases?q=prerelease%3Atrue&expanded=true) |
+| **stable** *(default)* | newest upstream release (now 2.x) | [tags](https://github.com/mdkwork/opencode-bionic/releases) |
+| **v1** | newest upstream 1.x release | [prereleases](https://github.com/mdkwork/opencode-bionic/releases?q=prerelease%3Atrue&expanded=true) |
+| **dev** | upstream `dev` branch | [prereleases](https://github.com/mdkwork/opencode-bionic/releases?q=prerelease%3Atrue&expanded=true) |
 
 **stable tracks whatever upstream tags newest — currently the 2.x line — so it is
 the recommended start.** Still on 1.x? The **v1** channel keeps shipping 1.x
 releases. Live package index:
-[bd-loser.github.io/opencode-bionic](https://bd-loser.github.io/opencode-bionic/).
+[mdkwork.github.io/opencode-bionic](https://mdkwork.github.io/opencode-bionic/).
 
 ### Web UI
 
@@ -164,7 +164,7 @@ This project assembles the three pieces that make opencode run on Bionic:
 
 This channel's exact build inputs, regenerated automatically on every
 release. The other channel lives on its own branch
-([dev](https://github.com/bd-loser/opencode-bionic/tree/dev)), all sourced from
+([dev](https://github.com/mdkwork/opencode-bionic/tree/dev)), all sourced from
 [`versions.json`](./versions.json).
 
 <!-- versions:table -->
@@ -220,7 +220,7 @@ apt can't do it — each line's pool keeps only the newest build. Use the
 release installer with an explicit version, or the `.deb` from the release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/bd-loser/opencode-bionic/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/mdkwork/opencode-bionic/main/install.sh \
   | OPENCODE_VERSION=2.2.4 bash
 ```
 
