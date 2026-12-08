@@ -44,16 +44,17 @@ jobs:
         run: |
           set -euo pipefail
           REPO="$GITHUB_REPOSITORY"
+          SRC_REPO="${OPENCODE_RELEASE_REPO:-bd-loser/opencode-bionic}"
           rm -rf pool && mkdir -p pool/stable pool/v1 pool/dev
-          gh api "repos/$REPO/releases?per_page=100" --paginate > releases.json
+          gh api "repos/$SRC_REPO/releases?per_page=100" --paginate > releases.json
           latest() { jq -r "$1" releases.json | head -1; }
           STABLE_TAG="$(latest '[.[] | select(.draft==false and .prerelease==false and (.tag_name|test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")))] | .[0].tag_name')"
           V1_TAG="$(latest '[.[] | select(.draft==false and .prerelease==true and (.tag_name|contains("-v1.")))] | .[0].tag_name')"
           DEV_TAG="$(latest '[.[] | select(.draft==false and .prerelease==true and (.tag_name|contains("-dev.")))] | .[0].tag_name')"
-          echo "stable=$STABLE_TAG dev=$DEV_TAG"
+          echo "stable=$STABLE_TAG v1=$V1_TAG dev=$DEV_TAG (source=$SRC_REPO)"
           dl() {
             if [ -z "$1" ] || [ "$1" = "null" ]; then echo "skip $2: no release found"; return 0; fi
-            gh release download "$1" -R "$REPO" -p '*.deb' -D "pool/$2/" --clobber
+            gh release download "$1" -R "$SRC_REPO" -p '*.deb' -D "pool/$2/" --clobber
           }
           dl "$STABLE_TAG" stable
           dl "$V1_TAG" v1
