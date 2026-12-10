@@ -15,6 +15,8 @@ run-name: opencode ${{ inputs.channel }}${{ inputs.upstream_ref && format(' @ {0
 # Keep this file byte-identical on all three branches.
 
 on:
+  schedule:
+    - cron: "17 */6 * * *"
   workflow_dispatch:
     inputs:
       channel:
@@ -93,12 +95,12 @@ jobs:
         id: plan
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CHANNEL: ${{ inputs.channel }}
-          REF_IN: ${{ inputs.upstream_ref }}
-          VERSION_IN: ${{ inputs.version }}
-          PRE_IN: ${{ inputs.prerelease }}
-          DRAFT_IN: ${{ inputs.draft }}
-          DRY: ${{ inputs.dry_run }}
+          CHANNEL: ${{ inputs.channel || 'auto' }}
+          REF_IN: ${{ inputs.upstream_ref || '' }}
+          VERSION_IN: ${{ inputs.version || '' }}
+          PRE_IN: ${{ inputs.prerelease || false }}
+          DRAFT_IN: ${{ inputs.draft || false }}
+          DRY: ${{ inputs.dry_run || false }}
         run: |
           set -euo pipefail
           LEGS="$RUNNER_TEMP/legs"; rm -rf "$LEGS"; mkdir -p "$LEGS"
